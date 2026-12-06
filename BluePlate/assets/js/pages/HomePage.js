@@ -2,6 +2,7 @@ import { categories, dishes, restaurants } from "../data/menu.js";
 import { FoodCard } from "../components/FoodCard.js";
 import { RestaurantCard } from "../components/RestaurantCard.js";
 import { getState } from "../state/store.js";
+import { icon } from "../utils/icons.js";
 
 export function HomePage() {
   const favorites = getState().favorites;
@@ -11,10 +12,10 @@ export function HomePage() {
       <section class="container category-section" id="categories">
         <div class="category-heading">
           <div>
-            <span class="section-kicker">WHAT ARE YOU IN THE MOOD FOR?</span>
-            <h2 class="section-title">Follow your <span>craving.</span></h2>
+            <span class="section-kicker">Categories</span>
+            <h2 class="section-title">Browse by craving</h2>
           </div>
-          <a class="text-link" href="#menu">Explore everything <span>↗</span></a>
+          <a class="text-link" href="#menu">All ${dishes.length} dishes ${icon("arrowUpRight", { size: 16 })}</a>
         </div>
 
         <div class="category-list">
@@ -24,8 +25,8 @@ export function HomePage() {
               type="button"
               data-category-filter="${category.id}"
             >
-              <span>${category.icon}</span>
-              ${category.label}
+              ${icon(category.icon, { size: 16 })}
+              <span>${category.label}</span>
             </button>
           `).join("")}
         </div>
@@ -35,13 +36,13 @@ export function HomePage() {
         <div class="container">
           <div class="section-heading-row">
             <div>
-              <span class="section-kicker">A FEW VERY GOOD IDEAS</span>
-              <h2 class="section-title">The <span>crave list.</span></h2>
-              <p class="section-subtitle">Big flavours, little moments. Find a new favourite or return to a classic.</p>
+              <span class="section-kicker">Menu</span>
+              <h2 class="section-title">All dishes</h2>
+              <p class="section-subtitle">Filter by kitchen style, dietary preference, price, or rating</p>
             </div>
 
             <div class="menu-controls">
-              <span class="fresh-indicator"><i></i> Fresh picks</span>
+              <span class="fresh-indicator"><i></i> Prepared to order</span>
               <select id="menu-sort" class="form-select form-select-sm" aria-label="Sort menu">
                 <option value="popular">Most loved</option>
                 <option value="price-low">Price: low to high</option>
@@ -56,8 +57,8 @@ export function HomePage() {
           <div class="filter-toolbar">
             <div class="filter-result-count">
               <strong id="results-count">${dishes.length}</strong>
-              delicious choices
-              <span id="filter-state-label">· handpicked for you</span>
+              <span id="results-noun">${dishes.length === 1 ? "dish" : "dishes"}</span>
+              <span id="filter-state-label">· full menu</span>
             </div>
 
             <div class="filter-options">
@@ -94,15 +95,15 @@ export function HomePage() {
           </div>
 
           <div id="no-food-results" class="no-results d-none">
-            <span>⌕</span>
-            <h3>No bites found just yet.</h3>
-            <p>Try another search or adjust your filters.</p>
-            <button class="btn btn-outline-primary rounded-pill" type="button" data-reset-filters>Clear filters</button>
+            <div class="no-results-icon">${icon("search", { size: 18 })}</div>
+            <h3>No matching dishes</h3>
+            <p>Try another search term or clear your active filters</p>
+            <button class="btn btn-outline-primary" type="button" data-reset-filters>Clear filters</button>
           </div>
 
           <div class="section-bottom-action">
             <button class="outline-cta" type="button" data-reset-filters>
-              Explore all dishes <span>→</span>
+              Show all dishes ${icon("arrowRight", { size: 16 })}
             </button>
           </div>
         </div>
@@ -112,28 +113,34 @@ export function HomePage() {
         <div class="container">
           <div class="offer-panel">
             <div class="offer-text">
-              <span class="offer-eyebrow"><i></i> A LITTLE TREAT FROM US</span>
-              <h2>Your next favourite<br>comes with <em>10% off.</em></h2>
-              <p>Make room for one more delicious thing. Use the code below on your next order.</p>
+              <span class="offer-eyebrow">Kitchen offers</span>
+              <h2>Save on your next order</h2>
+              <p>Copy a promo code below and apply it in the cart before checkout</p>
 
-              <div class="offer-code-row">
-                <span class="offer-code">WELCOME10</span>
-                <button type="button" data-copy-coupon data-coupon-code="WELCOME10">Copy code <span>⌁</span></button>
+              <div class="offer-voucher-list">
+                <div class="offer-code-row">
+                  <div class="offer-code-meta">
+                    <span class="offer-code">WELCOME10</span>
+                    <small>10% off orders above ₹199 · max saving ₹100</small>
+                  </div>
+                  <button type="button" data-copy-coupon data-coupon-code="WELCOME10">${icon("copy", { size: 16 })} Copy code</button>
+                </div>
+
+                <div class="offer-code-row">
+                  <div class="offer-code-meta">
+                    <span class="offer-code">BLUEPLATE15</span>
+                    <small>15% off orders above ₹499 · max saving ₹150</small>
+                  </div>
+                  <button type="button" data-copy-coupon data-coupon-code="BLUEPLATE15">${icon("copy", { size: 16 })} Copy code</button>
+                </div>
               </div>
 
-              <div class="offer-code-secondary">
-                <span>Order above ₹499? Use <strong>BLUEPLATE15</strong> for 15% off up to ₹150.</span>
-                <button type="button" data-copy-coupon data-coupon-code="BLUEPLATE15">Copy offer</button>
-              </div>
+              <div class="offer-footnote">Orders at or above ₹499 also receive free delivery</div>
             </div>
 
             <div class="offer-art">
-              <div class="offer-art-circle"></div>
-              <img src="assets/images/food/pizza.jpg" alt="Freshly baked pizza topped with vegetables" loading="lazy">
-              <span class="offer-stamp">A GOOD<br>DEAL <b>✦</b></span>
+              <img src="assets/images/food/pizza.jpg" alt="Freshly baked pizza topped with vegetables and herbs" loading="lazy">
             </div>
-
-            <div class="offer-footnote">*WELCOME10: up to ₹100 off. Minimum order ₹199.</div>
           </div>
         </div>
       </section>
@@ -142,27 +149,28 @@ export function HomePage() {
         <div class="container">
           <div class="section-heading-row">
             <div>
-              <span class="section-kicker">THE NEIGHBOURHOOD FAVOURITES</span>
-              <h2 class="section-title">Good places. <span>Great plates.</span></h2>
-              <p class="section-subtitle">Meet the kitchens making your everyday a little more delicious.</p>
+              <span class="section-kicker">Local kitchens</span>
+              <h2 class="section-title">Six neighbourhood kitchens</h2>
+              <p class="section-subtitle">Open any kitchen to search its menu, compare prices, and copy its offer</p>
             </div>
-            <a class="outline-cta desktop-only" href="#menu">Explore the menu <span>→</span></a>
+            <a class="outline-cta desktop-only" href="#menu">Browse full menu ${icon("arrowRight", { size: 16 })}</a>
           </div>
 
           <div class="row g-4" id="restaurant-grid">
             ${restaurants.map(restaurant => {
-              const itemCount = dishes.filter(dish => dish.restaurant === restaurant.name).length;
-              return `
+    const itemCount = dishes.filter(dish => dish.restaurant === restaurant.name).length;
+    return `
                 <div class="col-md-6 col-xl-4">
                   ${RestaurantCard(restaurant, itemCount)}
                 </div>
               `;
-            }).join("")}
+  }).join("")}
           </div>
 
           <div id="no-restaurant-results" class="no-results d-none">
-            <h3>No restaurants match that search.</h3>
-            <p>Try a different name or cuisine.</p>
+            <div class="no-results-icon">${icon("store", { size: 18 })}</div>
+            <h3>No kitchens match that search</h3>
+            <p>Try a different kitchen name or cuisine</p>
           </div>
         </div>
       </section>
@@ -170,35 +178,35 @@ export function HomePage() {
       <section class="taste-section">
         <div class="container">
           <div class="taste-heading">
-            <span class="section-kicker">A LITTLE SOMETHING FOR EVERYONE</span>
-            <h2 class="section-title">Made for every <span>kind of craving.</span></h2>
+            <span class="section-kicker">Collections</span>
+            <h2 class="section-title">Pick a mood for the table</h2>
           </div>
 
           <div class="taste-grid">
             <article class="taste-card taste-card-large">
-              <img src="assets/images/food/restaurant-interior.jpg" alt="Warmly lit restaurant dining room" loading="lazy">
+              <img src="assets/images/food/restaurant-interior.jpg" alt="Warmly lit dining room" loading="lazy">
               <div>
-                <span>THE EVERYDAY EDIT</span>
-                <h3>Fresh choices,<br>full of flavour.</h3>
-                <a href="#menu" data-category-shortcut="healthy">Find your fresh <b>↗</b></a>
+                <span>Healthy bowls</span>
+                <h3>Fresh greens and grain bowls</h3>
+                <a href="#menu" data-category-shortcut="healthy">Browse healthy ${icon("arrowUpRight", { size: 16 })}</a>
               </div>
             </article>
 
-            <article class="taste-card taste-card-small">
-              <img src="assets/images/food/burger.jpg" alt="Juicy double burger" loading="lazy">
+            <article class="taste-card">
+              <img src="assets/images/food/burger.jpg" alt="Double cheeseburger with fries" loading="lazy">
               <div>
-                <span>THE COMFORT CLUB</span>
-                <h3>Big bites.<br>Good times.</h3>
-                <a href="#menu" data-category-shortcut="burger">Get your fix <b>↗</b></a>
+                <span>Burgers</span>
+                <h3>Smash patties and toasted buns</h3>
+                <a href="#menu" data-category-shortcut="burger">Browse burgers ${icon("arrowUpRight", { size: 16 })}</a>
               </div>
             </article>
 
-            <article class="taste-card taste-card-small taste-card-dessert">
-              <img src="assets/images/food/chocolate-cake.jpg" alt="Chocolate layer cake" loading="lazy">
+            <article class="taste-card">
+              <img src="assets/images/food/chocolate-cake.jpg" alt="Layered chocolate fudge cake" loading="lazy">
               <div>
-                <span>SAVE ROOM</span>
-                <h3>Life is short.<br>Get dessert.</h3>
-                <a href="#menu" data-category-shortcut="dessert">Treat yourself <b>↗</b></a>
+                <span>Desserts</span>
+                <h3>Cakes, cheesecakes, and shakes</h3>
+                <a href="#menu" data-category-shortcut="dessert">Browse desserts ${icon("arrowUpRight", { size: 16 })}</a>
               </div>
             </article>
           </div>
@@ -208,35 +216,41 @@ export function HomePage() {
       <section class="steps-section" id="steps">
         <div class="container">
           <div class="steps-header">
-            <span class="section-kicker">AS EASY AS ONE, TWO, EAT</span>
-            <h2 class="section-title">Good food is <span>three taps away.</span></h2>
+            <span class="section-kicker">How ordering works</span>
+            <h2 class="section-title">Three steps to your order</h2>
           </div>
 
           <div class="row g-4">
             <div class="col-md-4">
               <article class="step-card">
-                <span class="step-number">01</span>
-                <div class="step-icon step-icon-blue">⌕</div>
-                <h3>Find your thing</h3>
-                <p>Browse local favourites or search for exactly what you're craving.</p>
+                <div class="step-card-top">
+                  <div class="step-icon">${icon("search", { size: 18 })}</div>
+                  <span class="step-number">01</span>
+                </div>
+                <h3>Choose dishes</h3>
+                <p>Search across kitchens or filter by vegetarian, price, and rating.</p>
               </article>
             </div>
 
             <div class="col-md-4">
               <article class="step-card">
-                <span class="step-number">02</span>
-                <div class="step-icon step-icon-peach">＋</div>
-                <h3>Make it yours</h3>
-                <p>Pick your dishes, save favourites and build your perfect order.</p>
+                <div class="step-card-top">
+                  <div class="step-icon">${icon("plus", { size: 18 })}</div>
+                  <span class="step-number">02</span>
+                </div>
+                <h3>Build your cart</h3>
+                <p>Adjust quantities, save favourites, and apply a promo code.</p>
               </article>
             </div>
 
             <div class="col-md-4">
               <article class="step-card">
-                <span class="step-number">03</span>
-                <div class="step-icon step-icon-green">⌁</div>
-                <h3>Enjoy the good bit</h3>
-                <p>Choose how you would like to pay and keep your order details close.</p>
+                <div class="step-card-top">
+                  <div class="step-icon">${icon("check", { size: 18 })}</div>
+                  <span class="step-number">03</span>
+                </div>
+                <h3>Pay on delivery</h3>
+                <p>Save your address once and settle in cash when your order arrives.</p>
               </article>
             </div>
           </div>
@@ -246,16 +260,12 @@ export function HomePage() {
       <section class="closing-cta">
         <div class="container">
           <div class="closing-card">
-            <div>
-              <span class="section-kicker">YOUR TABLE IS WAITING</span>
-              <h2>Let the good food<br><span>find its way to you.</span></h2>
-              <a class="closing-button" href="#menu">Explore the menu <span>→</span></a>
+            <div class="closing-copy">
+              <span class="section-kicker">Ready to order</span>
+              <h2>Your cart saves between visits</h2>
+              <p>Keep dishes in your cart, save favourites per account, and reorder past meals in one tap.</p>
             </div>
-
-            <div class="closing-decoration">
-              <div class="closing-ring"></div>
-              <span>GOOD<br>MOOD<br>FOOD.</span>
-            </div>
+            <a class="closing-button" href="#menu">Browse the menu ${icon("arrowRight", { size: 16 })}</a>
           </div>
         </div>
       </section>

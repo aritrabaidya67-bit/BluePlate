@@ -289,7 +289,7 @@ export function validateCoupon(code) {
   if (!coupon) return { valid: false, message: "That code is not available. Try WELCOME10 or BLUEPLATE15." };
   const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   if (subtotal < coupon.minimum) return { valid: false, message: `Add at least ₹${coupon.minimum} to use ${normalized}.` };
-  return { valid: true, code: normalized, message: `${coupon.value}% saving applied.` };
+  return { valid: true, code: normalized, message: `${coupon.value}% saving applied` };
 }
 
 export function setCoupon(code) {

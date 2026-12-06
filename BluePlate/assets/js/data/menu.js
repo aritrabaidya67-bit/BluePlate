@@ -1,43 +1,43 @@
 export const categories = [
   {
     id: "all",
-    label: "All food",
-    icon: "✦"
+    label: "All dishes",
+    icon: "utensils"
   },
   {
     id: "pizza",
     label: "Pizza",
-    icon: "🍕"
+    icon: "pizza"
   },
   {
     id: "burger",
     label: "Burgers",
-    icon: "🍔"
+    icon: "sandwich"
   },
   {
     id: "indian",
     label: "Indian",
-    icon: "🍛"
+    icon: "flame"
   },
   {
     id: "asian",
     label: "Asian",
-    icon: "🍜"
+    icon: "soup"
   },
   {
     id: "healthy",
     label: "Healthy",
-    icon: "🥗"
+    icon: "salad"
   },
   {
     id: "dessert",
     label: "Desserts",
-    icon: "🍰"
+    icon: "cakeSlice"
   },
   {
     id: "saved",
     label: "Favourites",
-    icon: "♥"
+    icon: "heart"
   }
 ];
 
