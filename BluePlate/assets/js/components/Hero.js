@@ -1,8 +1,4 @@
-import { dishes } from "../data/menu.js";
-import { escapeHTML, formatCurrency } from "../utils/helpers.js";
-import { icon } from "../utils/icons.js";
-
-export function Hero() {
+function Hero() {
   const featuredDish = dishes[0];
 
   return `
@@ -14,12 +10,12 @@ export function Hero() {
             <h1 class="hero-title reveal-up delay-1">Fresh plates from kitchens near you</h1>
             <p class="hero-description reveal-up delay-2">Browse six local kitchens, filter by price or diet, and order with cash on delivery</p>
             <div class="hero-search-wrap reveal-up delay-3">
-              <form class="hero-search" id="hero-search-form" role="search">
+              <form class="hero-search d-flex" id="hero-search-form" role="search">
                 <span class="search-pin">${icon("search", { size: 18 })}</span>
                 <input id="hero-search" type="search" placeholder="Search dishes or kitchens" aria-label="Search food or kitchens" autocomplete="off" aria-controls="search-suggestions" aria-expanded="false">
                 <button type="submit" aria-label="Search">Find food ${icon("arrowRight", { size: 16 })}</button>
               </form>
-              <div class="search-suggestions d-none" id="search-suggestions" role="listbox"></div>
+              <div class="search-suggestions" id="search-suggestions" role="listbox" style="display: none;"></div>
             </div>
             <div class="search-hint reveal-up delay-3">
               <span>Popular</span>
@@ -37,7 +33,7 @@ export function Hero() {
           <div class="col-lg-6 hero-visual-wrap">
             <div class="hero-visual-card reveal-up delay-2">
               <div class="hero-image-frame">
-                <img src="assets/images/food/restaurant-interior.jpg" alt="Warm dining room at Spice Route Kitchen" fetchpriority="high">
+                <img class="img-fluid" src="assets/images/food/restaurant-interior.jpg" alt="Warmly lit neighbourhood kitchen dining room">
               </div>
               <div class="hero-ticket">
                 <div class="hero-ticket-head">
@@ -46,7 +42,7 @@ export function Hero() {
                 </div>
                 <div class="hero-ticket-body">
                   <div class="hero-ticket-dish">
-                    <img src="${escapeHTML(featuredDish.image)}" alt="${escapeHTML(featuredDish.name)}">
+                    <img class="rounded-circle img-fluid" src="${escapeHTML(featuredDish.image)}" alt="${escapeHTML(featuredDish.name)}">
                     <div>
                       <strong>${escapeHTML(featuredDish.name)}</strong>
                       <small>${formatCurrency(featuredDish.price)} · ${featuredDish.vegetarian ? "Vegetarian" : "Non-vegetarian"}</small>

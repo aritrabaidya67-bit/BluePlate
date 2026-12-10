@@ -1,45 +1,46 @@
-import { icon } from "../utils/icons.js";
-
-export function CheckoutModal() {
+function CheckoutModal() {
   return `
-    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content checkout-modal">
-          <div class="modal-header">
+    <div class="bp-modal-backdrop" id="checkoutModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="checkoutModalLabel" style="display: none;">
+      <div class="bp-modal-dialog bp-modal-lg">
+        <div class="bp-modal-content checkout-modal">
+          <div class="bp-modal-header">
             <div>
               <span class="drawer-kicker">Delivery details</span>
-              <h2 class="modal-title" id="checkoutModalLabel">Checkout</h2>
+              <h2 class="bp-modal-title" id="checkoutModalLabel">Checkout</h2>
             </div>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <button type="button" class="btn-close" data-close-modal="checkoutModal" aria-label="Close"></button>
           </div>
-          <div class="modal-body">
-            <form id="checkout-form">
+          <div class="bp-modal-body">
+            <div class="auth-message" id="checkout-error" role="alert" style="display: none;"></div>
+            <form id="checkout-form" novalidate>
               <div class="row g-3">
                 <div class="col-md-6">
                   <label class="form-label" for="customer-name">Full name</label>
-                  <input class="form-control" id="customer-name" name="name" autocomplete="name" required maxlength="70" placeholder="Your name">
+                  <input class="form-control" id="customer-name" name="name" maxlength="70" autocomplete="name" placeholder="Your name" required>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="customer-phone">Phone number</label>
-                  <input class="form-control" id="customer-phone" name="phone" type="tel" autocomplete="tel" pattern="[0-9 +\\(\\)\\-]{8,16}" required placeholder="Your phone number">
+                  <input class="form-control" id="customer-phone" name="phone" type="tel" maxlength="16" autocomplete="tel" placeholder="Your phone number" required>
                 </div>
                 <div class="col-12">
                   <label class="form-label" for="customer-address">Delivery address</label>
-                  <textarea class="form-control" id="customer-address" name="address" rows="3" required maxlength="240" placeholder="House or flat, street, area, landmark"></textarea>
+                  <textarea class="form-control" id="customer-address" name="address" rows="3" maxlength="240" autocomplete="street-address" placeholder="House or flat, street, area, landmark" required></textarea>
                 </div>
                 <div class="col-md-7">
                   <label class="form-label" for="customer-city">City</label>
-                  <input class="form-control" id="customer-city" name="city" required maxlength="60" autocomplete="address-level2" placeholder="City">
+                  <input class="form-control" id="customer-city" name="city" maxlength="60" autocomplete="address-level2" placeholder="City" required>
                 </div>
                 <div class="col-md-5">
                   <label class="form-label" for="customer-pincode">PIN code</label>
-                  <input class="form-control" id="customer-pincode" name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" required placeholder="6-digit PIN code">
+                  <input class="form-control" id="customer-pincode" name="pincode" maxlength="6" autocomplete="postal-code" placeholder="6-digit PIN code" required>
                 </div>
                 <div class="col-12">
                   <label class="form-label" for="customer-note">Delivery instructions <span class="optional-label">Optional</span></label>
                   <input class="form-control" id="customer-note" name="note" maxlength="180" placeholder="Landmark, gate code, or delivery note">
                 </div>
-                <div class="col-12"><div class="checkout-order-summary" id="checkout-summary"></div></div>
+                <div class="col-12">
+                  <div class="checkout-order-summary" id="checkout-summary"></div>
+                </div>
                 <div class="col-12">
                   <div class="payment-choice">
                     <div>
@@ -55,12 +56,12 @@ export function CheckoutModal() {
                 </div>
               </div>
             </form>
-            <div id="order-success" class="order-success d-none">
+            <div id="order-success" class="order-success" style="display: none;">
               <div class="success-check">${icon("check", { size: 22 })}</div>
               <span class="drawer-kicker">Order confirmed</span>
               <h3>Order placed</h3>
               <p id="success-order-message">Your order has been recorded</p>
-              <button class="btn btn-primary px-4" type="button" data-bs-dismiss="modal">Back to BluePlate</button>
+              <button class="btn btn-primary px-4" type="button" data-close-modal="checkoutModal">Back to BluePlate</button>
             </div>
           </div>
         </div>

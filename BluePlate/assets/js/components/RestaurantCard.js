@@ -1,11 +1,11 @@
-import { escapeHTML, pluralize } from "../utils/helpers.js";
-import { icon } from "../utils/icons.js";
+function RestaurantCard(restaurant, itemCount) {
+  const dishCount = itemCount || 0;
+  const searchData = (restaurant.name + " " + restaurant.cuisine).toLowerCase();
 
-export function RestaurantCard(restaurant, itemCount = 0) {
   return `
-    <article class="restaurant-card" data-restaurant-card data-open-restaurant="${escapeHTML(restaurant.id)}" role="button" data-restaurant-id="${escapeHTML(restaurant.id)}" data-search="${escapeHTML(`${restaurant.name} ${restaurant.cuisine}`.toLowerCase())}" tabindex="0" aria-label="Open ${escapeHTML(restaurant.name)} menu">
+    <article class="restaurant-card" data-restaurant-card data-open-restaurant="${escapeHTML(restaurant.id)}" role="button" data-restaurant-id="${escapeHTML(restaurant.id)}" data-search="${escapeHTML(searchData)}" tabindex="0" aria-label="Open ${escapeHTML(restaurant.name)} menu">
       <div class="restaurant-image">
-        <img src="${escapeHTML(restaurant.image)}" alt="Food from ${escapeHTML(restaurant.name)}" loading="lazy">
+        <img class="img-fluid" src="${escapeHTML(restaurant.image)}" alt="Interior of ${escapeHTML(restaurant.name)}">
         <span class="restaurant-tag">${escapeHTML(restaurant.tag)}</span>
         <span class="restaurant-time">${icon("clock", { size: 14 })} ${escapeHTML(restaurant.time)}</span>
       </div>
@@ -17,7 +17,7 @@ export function RestaurantCard(restaurant, itemCount = 0) {
         <span class="restaurant-rating">${icon("star", { size: 13, filled: true })} ${restaurant.rating.toFixed(1)} <small>(${escapeHTML(restaurant.reviews)})</small></span>
       </div>
       <div class="restaurant-foot">
-        <span>${pluralize(itemCount, "dish", "dishes")} · ${escapeHTML(restaurant.fee)}</span>
+        <span>${pluralize(dishCount, "dish", "dishes")} · ${escapeHTML(restaurant.fee)}</span>
         <span class="restaurant-open-label">View menu ${icon("arrowUpRight", { size: 15 })}</span>
       </div>
     </article>`;

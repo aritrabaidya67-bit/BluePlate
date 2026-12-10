@@ -1,0 +1,172 @@
+.restaurant-detail-modal {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.restaurant-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 20px 24px 16px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.restaurant-detail-modal .bp-modal-title {
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.restaurant-detail-modal .bp-modal-body {
+  padding: 24px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+}
+
+.restaurant-detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.restaurant-detail-image {
+  height: 256px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+  background-color: var(--bg-raised);
+}
+
+.restaurant-detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.restaurant-detail-copy {
+  min-width: 0;
+}
+
+.restaurant-detail-tag,
+.restaurant-detail-speciality > span,
+.restaurant-offer-banner > div > span {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.restaurant-detail-copy h3 {
+  margin: 8px 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.restaurant-detail-copy > p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.restaurant-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.restaurant-detail-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.restaurant-detail-meta small {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.restaurant-detail-speciality {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.restaurant-detail-speciality strong {
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.restaurant-offer-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0 32px;
+  padding: 16px 20px;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-page);
+}
+
+.restaurant-offer-banner p {
+  margin: 4px 0 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.restaurant-offer-banner button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 0 16px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.restaurant-offer-banner button:hover {
+  background-color: var(--accent-hover);
+}
+

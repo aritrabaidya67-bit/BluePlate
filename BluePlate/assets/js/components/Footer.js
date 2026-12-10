@@ -1,13 +1,11 @@
-import { brandMark, icon } from "../utils/icons.js";
-
-export function Footer() {
+function Footer() {
   return `
     <footer class="site-footer" id="help">
       <div class="container">
         <div class="footer-main row gy-4">
           <div class="col-lg-4">
             <a class="navbar-brand brand-mark footer-brand" href="#home" aria-label="BluePlate home">${brandMark()}</a>
-            <p class="footer-intro">Neighbourhood food ordering across six local kitchens with saved accounts and cash on delivery.</p>
+            <p class="footer-intro">Neighbourhood food ordering across six local kitchens with quick filtering and cash on delivery.</p>
           </div>
           <div class="col-6 col-lg-2 footer-links">
             <h4>Explore</h4>
@@ -35,5 +33,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-    <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">${icon("arrowUp", { size: 18 })}</button>`;
+    <button class="back-to-top" id="back-to-top-btn" type="button" data-back-to-top aria-label="Back to top" style="display: none;">${icon("arrowUp", { size: 18 })}</button>`;
 }

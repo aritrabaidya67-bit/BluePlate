@@ -17,9 +17,50 @@
 <body>
   <a class="skip-link" href="#menu">Skip to menu</a>
   <div id="app"></div>
-  <div class="toast-container position-fixed bottom-0 start-0 p-3" id="toast-area" aria-live="polite" aria-atomic="true"></div>
+  <div class="bp-toast-container" id="toast-area" aria-live="polite" aria-atomic="true"></div>
+
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script type="module" src="assets/js/app.js"></script>
+
+  <script src="assets/js/data/categories.js"></script>
+  <script src="assets/js/data/restaurants.js"></script>
+  <script src="assets/js/data/dishes.js"></script>
+
+  <script src="assets/js/utils/helpers.js"></script>
+  <script src="assets/js/utils/icons.js"></script>
+
+  <script src="assets/js/state/authState.js"></script>
+  <script src="assets/js/state/cartState.js"></script>
+
+  <script src="assets/js/components/AuthScreen.js"></script>
+  <script src="assets/js/components/Navbar.js"></script>
+  <script src="assets/js/components/Hero.js"></script>
+  <script src="assets/js/components/FoodCard.js"></script>
+  <script src="assets/js/components/RestaurantCard.js"></script>
+  <script src="assets/js/components/RestaurantDishCard.js"></script>
+  <script src="assets/js/components/MenuSection.js"></script>
+  <script src="assets/js/components/OffersSection.js"></script>
+  <script src="assets/js/components/RestaurantsSection.js"></script>
+  <script src="assets/js/components/CollectionsAndSteps.js"></script>
+  <script src="assets/js/components/CartDrawer.js"></script>
+  <script src="assets/js/components/CheckoutModal.js"></script>
+  <script src="assets/js/components/OrdersModal.js"></script>
+  <script src="assets/js/components/QuickViewModal.js"></script>
+  <script src="assets/js/components/ProfileModal.js"></script>
+  <script src="assets/js/components/RestaurantModal.js"></script>
+  <script src="assets/js/components/SearchSuggestions.js"></script>
+  <script src="assets/js/components/Footer.js"></script>
+
+  <script src="assets/js/pages/HomePage.js"></script>
+
+  <script src="assets/js/controllers/uiHelpers.js"></script>
+  <script src="assets/js/controllers/authController.js"></script>
+  <script src="assets/js/controllers/menuController.js"></script>
+  <script src="assets/js/controllers/cartController.js"></script>
+  <script src="assets/js/controllers/restaurantController.js"></script>
+  <script src="assets/js/controllers/quickViewController.js"></script>
+  <script src="assets/js/controllers/checkoutController.js"></script>
+  <script src="assets/js/controllers/ordersAndProfileController.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
