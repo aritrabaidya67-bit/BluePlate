@@ -117,8 +117,8 @@ BluePlate is a single-page web application that works like a neighbourhood food 
 | Technology | How It Is Used |
 |---|---|
 | **HTML5** | Semantic landmarks (`<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`), accessibility attributes, skip link, and form controls |
-| **CSS3** | Modular stylesheets under `assets/css/` using CSS custom properties (`tokens.css`), Flexbox, CSS Grid, transitions, and responsive media queries |
-| **Bootstrap 5.3.3** | Responsive 12-column grid (`.container`, `.row`, `.col-*`), form styling (`.form-label`, `.form-control`, `.form-select`), buttons, `.btn-toolbar`/`.btn-group`, `.img-fluid`/`.rounded-circle`, `.dropdown`, and collapsible navbar (`bootstrap.Collapse`) |
+| **CSS3** | Lightweight theme stylesheets under `assets/css/` (`theme.css`, `layout-parts.css`, `cards-media.css`, `overlays.css`) defining custom palette variables, font families, image sizing, and overlay positioning |
+| **Bootstrap 5.3.3** | Primary layout and styling system across the entire UI — responsive grid (`.container`, `.row`, `.col-*`, `.g-*`), spacing/flex/typography/border utilities, `.card`, `.btn`, `.badge`, `.alert`, `.progress`, `.form-control`, `.form-select`, `.form-switch`, `.btn-toolbar`/`.btn-group`, `.img-fluid`/`.rounded-circle`, `.dropdown`, and collapsible navbar (`bootstrap.Collapse`) |
 | **JavaScript** | Client-side application logic split into static data, helpers, session state, UI components, page composition, and domain controllers |
 | **jQuery 3.7.1** | Delegated event listeners (`$(document).on(...)`), DOM updates, and smooth UI animations (`.fadeIn()`, `.fadeOut()`, `.slideDown()`, `.slideUp()`, `.slideToggle()`, `.animate()`) |
 | **Google Fonts** | `Instrument Sans` for body/UI text and `Newsreader` for display headings |
@@ -136,36 +136,12 @@ webtecno/
     │
     └── assets/
         ├── css/
-        │   ├── main.css                ← Imports all 28 modular component stylesheets
-        │   └── components/             ← Focused component & responsive CSS files (28 files)
-        │       ├── auth-forms.css
-        │       ├── auth-layout.css
-        │       ├── buttons-forms.css
-        │       ├── cart-drawer.css
-        │       ├── cart-summary.css
-        │       ├── categories.css
-        │       ├── checkout-modal.css
-        │       ├── collections.css
-        │       ├── filters.css
-        │       ├── food-card-actions.css
-        │       ├── food-cards.css
-        │       ├── footer.css
-        │       ├── hero-copy.css
-        │       ├── hero-visual.css
-        │       ├── navbar-actions.css
-        │       ├── navbar-base.css
-        │       ├── offers.css
-        │       ├── orders.css
-        │       ├── overlays.css
-        │       ├── quick-view.css
-        │       ├── responsive-mobile.css
-        │       ├── responsive-tablet.css
-        │       ├── restaurant-cards.css
-        │       ├── restaurant-menu.css
-        │       ├── restaurant-modal.css
-        │       ├── search-suggestions.css
-        │       ├── steps-cta.css
-        │       └── tokens.css
+        │   ├── main.css                ← Imports the 4 basic theme and overlay stylesheets
+        │   └── components/
+        │       ├── cards-media.css     ← Card photo sizes, line clamping, diet indicator, collection scrim
+        │       ├── layout-parts.css    ← Active states, navbar scroll rule, switch & card hover tweaks
+        │       ├── overlays.css        ← Fixed backdrops, cart drawer panel, toast notifications, animations
+        │       └── theme.css           ← Color/font tokens, Bootstrap accent overrides, base typography
         │
         ├── images/
         │   ├── favicon.svg             ← BluePlate logo icon
@@ -278,13 +254,13 @@ Refreshes navbar cart badge, dish card button counts, cart drawer, and open moda
 
 ## 📱 Responsive Design
 
-BluePlate adapts across screen sizes using Bootstrap responsive grid columns and breakpoint stylesheets (`responsive-tablet.css`, `responsive-mobile.css`):
+BluePlate adapts across screen sizes using Bootstrap responsive grid columns and display utilities (`d-none d-lg-flex`, `flex-md-row`, `col-sm-6`, `col-lg-3`, `col-xl-4`), paired with minimal image-height adjustments in `overlays.css`:
 
 | Screen Width | Layout Behaviour |
 |:---:|---|
 | **Desktop** (`>= 992px`) | Expanded desktop navigation bar, 4-column food grid (`col-lg-3`), 3-column restaurant grid (`col-xl-4`), side-by-side hero & modal layouts |
 | **Tablet** (`< 992px`) | Collapsible navbar toggle, stacked hero visual/offer layout, 2-column food (`col-sm-6`) and restaurant (`col-md-6`) grids |
-| **Mobile** (`< 768px`) | Single-column grids and collection cards, full-width checkout/quick-view layouts, compact spacing and touch-friendly controls (`< 480px`) |
+| **Mobile** (`< 768px`) | Single-column collection and restaurant grids (`< 576px` for food cards), stacked hero search and modal layouts |
 
 ---
 

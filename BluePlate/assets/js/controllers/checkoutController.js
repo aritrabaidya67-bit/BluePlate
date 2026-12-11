@@ -23,17 +23,17 @@ function renderCheckoutSummary() {
   }
 
   const itemsHtml = state.cart.map(function (item) {
-    return "<div><span>" + item.quantity + " × " + escapeHTML(item.name) + "</span><b>" + formatCurrency(item.price * item.quantity) + "</b></div>";
+    return '<div class="d-flex justify-content-between gap-2 py-1 small bp-secondary tabular-nums"><span>' + item.quantity + " × " + escapeHTML(item.name) + '</span><b class="text-dark fw-medium">' + formatCurrency(item.price * item.quantity) + "</b></div>";
   }).join("");
 
   $("#checkout-summary").html(`
-    <div class="checkout-summary-heading"><strong>Order summary</strong><span>${pluralize(count, "item")}</span></div>
+    <div class="d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom bp-border-dashed small fw-medium"><strong>Order summary</strong><span>${pluralize(count, "item")}</span></div>
     ${itemsHtml}
-    <div><span>Subtotal</span><b>${formatCurrency(totals.subtotal)}</b></div>
-    <div><span>Delivery</span><b>${totals.delivery ? formatCurrency(totals.delivery) : "Free"}</b></div>
-    ${totals.discount ? '<div class="discount-row"><span>Discount</span><b>−' + formatCurrency(totals.discount) + '</b></div>' : ""}
-    <div><span>Taxes (5% GST)</span><b>${formatCurrency(totals.tax)}</b></div>
-    <div class="checkout-summary-total"><strong>Total payable</strong><strong>${formatCurrency(totals.total)}</strong></div>`);
+    <div class="d-flex justify-content-between gap-2 py-1 small bp-secondary tabular-nums"><span>Subtotal</span><b class="text-dark fw-medium">${formatCurrency(totals.subtotal)}</b></div>
+    <div class="d-flex justify-content-between gap-2 py-1 small bp-secondary tabular-nums"><span>Delivery</span><b class="text-dark fw-medium">${totals.delivery ? formatCurrency(totals.delivery) : "Free"}</b></div>
+    ${totals.discount ? '<div class="d-flex justify-content-between gap-2 py-1 small text-success tabular-nums"><span>Discount</span><b class="fw-medium">−' + formatCurrency(totals.discount) + "</b></div>" : ""}
+    <div class="d-flex justify-content-between gap-2 py-1 small bp-secondary tabular-nums"><span>Taxes (5% GST)</span><b class="text-dark fw-medium">${formatCurrency(totals.tax)}</b></div>
+    <div class="d-flex justify-content-between gap-2 pt-2 mt-2 border-top bp-border-dashed fw-semibold tabular-nums"><strong>Total payable</strong><strong>${formatCurrency(totals.total)}</strong></div>`);
 }
 
 function openCheckout() {
@@ -92,4 +92,3 @@ function bindCheckoutEvents() {
     }
   });
 }
-

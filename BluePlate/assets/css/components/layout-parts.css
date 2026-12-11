@@ -1,0 +1,107 @@
+.container {
+  max-width: 1200px;
+}
+
+.bp-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+.bp-brand-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+}
+
+.site-navbar {
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--hairline);
+  z-index: 1000;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.site-navbar.is-scrolled {
+  background-color: var(--bg-surface);
+  border-bottom-color: var(--hairline-strong);
+}
+
+.navbar-nav .nav-link.active {
+  color: var(--accent) !important;
+}
+
+.favorite-nav-button b:not(.has-items) {
+  display: none;
+}
+
+.favorite-nav-button b,
+.cart-nav-button b {
+  font-variant-numeric: tabular-nums;
+}
+
+.profile-nav-label {
+  max-width: 112px;
+}
+
+.category-pill.active {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-surface);
+}
+
+.veg-switch .form-check-input:checked {
+  background-color: var(--positive);
+  border-color: var(--positive);
+}
+
+.fresh-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--positive);
+}
+
+.food-card,
+.restaurant-card,
+.restaurant-menu-item {
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.food-card:hover,
+.restaurant-card:hover,
+.restaurant-menu-item:hover {
+  border-color: var(--hairline-strong) !important;
+  box-shadow: 0 2px 10px rgba(31, 27, 22, 0.06);
+}
+
+.restaurant-card {
+  cursor: pointer;
+}
+
+.favorite-button.is-favorite,
+.restaurant-menu-favorite.is-favorite,
+.quick-view-save.is-favorite {
+  color: var(--negative) !important;
+  border-color: var(--negative) !important;
+}
+
+.add-button.added,
+.add-button.has-cart-quantity {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+.bp-rating {
+  color: var(--rating);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  height: 1px;
+  flex: 1;
+  background-color: var(--hairline);
+  content: "";
+}

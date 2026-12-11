@@ -6,31 +6,33 @@ function openQuickView(id) {
   const favorite = isDishFavorite(dish.id);
 
   $("#quick-view-content").html(`
-    <div class="quick-view-layout">
-      <div class="quick-view-image"><img class="img-fluid" src="${escapeHTML(dish.image)}" alt="${escapeHTML(dish.name)}"></div>
-      <div class="quick-view-copy">
-        <button type="button" class="btn-close quick-view-close" data-close-modal="quickViewModal" aria-label="Close"></button>
-        <span class="section-kicker">${escapeHTML(dish.restaurant)}</span>
-        <h2 id="quickViewTitle">${escapeHTML(dish.name)}</h2>
-        <div class="quick-view-rating">${icon("star", { size: 14, filled: true })} ${dish.rating.toFixed(1)} <span>·</span> ${escapeHTML(dish.prep || "Prepared to order")}</div>
-        <p>${escapeHTML(dish.description)}</p>
-        <div class="quick-view-facts">
-          <span>${dish.vegetarian ? "Vegetarian" : "Non-vegetarian"}</span>
-          <span>${escapeHTML(dish.spicy || "Mild")} spice</span>
-          <span>${escapeHTML(dish.prep || "Fresh")}</span>
+    <div class="row g-0">
+      <div class="col-md-6 quick-view-image overflow-hidden bp-raised">
+        <img class="img-fluid bp-cover" src="${escapeHTML(dish.image)}" alt="${escapeHTML(dish.name)}">
+      </div>
+      <div class="col-md-6 position-relative p-4 pt-5 d-flex flex-column align-items-start">
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-close-modal="quickViewModal" aria-label="Close"></button>
+        <span class="small fw-medium bp-muted mb-1">${escapeHTML(dish.restaurant)}</span>
+        <h2 class="bp-display h2 fw-medium mb-2" id="quickViewTitle">${escapeHTML(dish.name)}</h2>
+        <div class="d-inline-flex align-items-center gap-1 small fw-medium bp-rating mb-3 tabular-nums">${icon("star", { size: 14, filled: true })} ${dish.rating.toFixed(1)} <span class="bp-muted">·</span> ${escapeHTML(dish.prep || "Prepared to order")}</div>
+        <p class="small bp-secondary mb-3">${escapeHTML(dish.description)}</p>
+        <div class="d-flex flex-wrap gap-2 mb-auto">
+          <span class="badge bp-page-bg text-secondary border bp-hairline fw-medium">${dish.vegetarian ? "Vegetarian" : "Non-vegetarian"}</span>
+          <span class="badge bp-page-bg text-secondary border bp-hairline fw-medium">${escapeHTML(dish.spicy || "Mild")} spice</span>
+          <span class="badge bp-page-bg text-secondary border bp-hairline fw-medium">${escapeHTML(dish.prep || "Fresh")}</span>
         </div>
-        <div class="quick-view-bottom">
-          <strong>${formatCurrency(dish.price)}</strong>
-          <div class="quick-view-order-controls">
-            <div class="btn-group quantity-control" role="group" aria-label="Select quantity">
-              <button type="button" data-quick-quantity="-1" aria-label="Decrease quantity">${icon("minus", { size: 14 })}</button>
-              <span id="quick-view-quantity">1</span>
-              <button type="button" data-quick-quantity="1" aria-label="Increase quantity">${icon("plus", { size: 14 })}</button>
+        <div class="w-100 d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4 mb-3">
+          <strong class="fs-4 fw-semibold tabular-nums">${formatCurrency(dish.price)}</strong>
+          <div class="d-flex align-items-center gap-2">
+            <div class="btn-group btn-group-sm align-items-center gap-2" role="group" aria-label="Select quantity">
+              <button class="btn btn-outline-secondary bp-surface border bp-hairline rounded-1 p-0 d-grid" style="width: 28px; height: 28px; place-items: center;" type="button" data-quick-quantity="-1" aria-label="Decrease quantity">${icon("minus", { size: 14 })}</button>
+              <span class="px-1 small fw-medium tabular-nums" id="quick-view-quantity">1</span>
+              <button class="btn btn-outline-secondary bp-surface border bp-hairline rounded-1 p-0 d-grid" style="width: 28px; height: 28px; place-items: center;" type="button" data-quick-quantity="1" aria-label="Increase quantity">${icon("plus", { size: 14 })}</button>
             </div>
-            <button type="button" class="add-button" data-quick-view-add="${escapeHTML(dish.id)}">${icon("plus", { size: 14 })} <span>Add</span></button>
+            <button type="button" class="btn btn-sm btn-outline-primary add-button d-inline-flex align-items-center gap-1 fw-medium text-nowrap" data-quick-view-add="${escapeHTML(dish.id)}">${icon("plus", { size: 14 })} <span>Add</span></button>
           </div>
         </div>
-        <button class="quick-view-save ${favorite ? "is-favorite" : ""}" type="button" data-favorite="${escapeHTML(dish.id)}" aria-pressed="${favorite}">
+        <button class="btn btn-link btn-sm p-0 text-decoration-none text-secondary fw-medium d-inline-flex align-items-center gap-2 quick-view-save ${favorite ? "is-favorite" : ""}" type="button" data-favorite="${escapeHTML(dish.id)}" aria-pressed="${favorite}">
           ${icon("heart", { size: 16, filled: favorite })} <span>${favorite ? "Saved to favourites" : "Save to favourites"}</span>
         </button>
       </div>
@@ -74,4 +76,3 @@ function bindQuickViewAndModalEvents() {
     }
   });
 }
-

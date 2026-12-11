@@ -3,10 +3,10 @@ function renderOrders() {
 
   if (orders.length === 0) {
     $("#orders-list").html(`
-      <div class="orders-empty">
-        <div class="no-results-icon">${icon("shoppingBag", { size: 18 })}</div>
-        <h3>No past orders</h3>
-        <p>Completed orders will appear here for quick reordering</p>
+      <div class="text-center py-4 px-3">
+        <div class="d-inline-grid bp-raised rounded-2 mx-auto mb-3 bp-secondary" style="width: 40px; height: 40px; place-items: center;">${icon("shoppingBag", { size: 18 })}</div>
+        <h3 class="h5 fw-medium mb-2">No past orders</h3>
+        <p class="small bp-secondary mb-3">Completed orders will appear here for quick reordering</p>
         <button class="btn btn-primary px-4" type="button" data-close-modal="ordersModal">Browse dishes</button>
       </div>`);
     return;
@@ -14,33 +14,33 @@ function renderOrders() {
 
   const html = orders.map(function (order) {
     const summaryItems = order.items.map(function (item) {
-      return "<span>" + item.quantity + " × " + escapeHTML(item.name) + "</span>";
+      return '<span class="badge bp-raised text-secondary fw-normal tabular-nums">' + item.quantity + " × " + escapeHTML(item.name) + "</span>";
     }).join("");
 
     const detailLines = order.items.map(function (item) {
-      return "<div><span>" + item.quantity + " × " + escapeHTML(item.name) + "</span><b>" + formatCurrency(item.price * item.quantity) + "</b></div>";
+      return '<div class="d-flex justify-content-between gap-2 py-1 small bp-secondary tabular-nums"><span>' + item.quantity + " × " + escapeHTML(item.name) + '</span><b class="text-dark fw-medium">' + formatCurrency(item.price * item.quantity) + "</b></div>";
     }).join("");
 
     return `
-      <article class="order-history-card">
-        <div class="order-history-top">
+      <article class="py-3 border-bottom bp-hairline">
+        <div class="d-flex justify-content-between align-items-center gap-3">
           <div>
-            <small>Order ${escapeHTML(order.id)}</small>
-            <h3>${escapeHTML(formatOrderDate(order.createdAt))}</h3>
+            <small class="small bp-muted fw-medium tabular-nums">Order ${escapeHTML(order.id)}</small>
+            <h3 class="fs-6 fw-medium mt-1 mb-0 tabular-nums">${escapeHTML(formatOrderDate(order.createdAt))}</h3>
           </div>
-          <span class="order-status">${escapeHTML(order.status || "Placed")}</span>
+          <span class="badge bg-success-subtle text-success fw-medium">${escapeHTML(order.status || "Placed")}</span>
         </div>
-        <div class="order-history-items">${summaryItems}</div>
-        <div class="order-history-bottom"><span>${escapeHTML(order.customer.city)} · ${escapeHTML(order.customer.pincode)}</span><strong>${formatCurrency(order.total)}</strong></div>
-        <div class="order-details-extra" id="order-details-${escapeHTML(order.id)}" style="display: none;">
-          <div class="order-detail-lines">${detailLines}</div>
-          <p>Delivering to: ${escapeHTML(order.customer.address)}, ${escapeHTML(order.customer.city)} ${escapeHTML(order.customer.pincode)}</p>
-          ${order.customer.note ? "<p>Note: " + escapeHTML(order.customer.note) + "</p>" : ""}
-          <p>Payment: Cash on delivery</p>
+        <div class="d-flex flex-wrap gap-2 my-2">${summaryItems}</div>
+        <div class="d-flex justify-content-between align-items-center gap-3 small bp-muted tabular-nums"><span>${escapeHTML(order.customer.city)} · ${escapeHTML(order.customer.pincode)}</span><strong class="fs-6 text-dark">${formatCurrency(order.total)}</strong></div>
+        <div class="mt-2 p-3 border bp-border-dashed rounded-2 bp-page-bg small bp-secondary text-break" id="order-details-${escapeHTML(order.id)}" style="display: none;">
+          <div>${detailLines}</div>
+          <p class="mt-2 mb-1">Delivering to: ${escapeHTML(order.customer.address)}, ${escapeHTML(order.customer.city)} ${escapeHTML(order.customer.pincode)}</p>
+          ${order.customer.note ? '<p class="mb-1">Note: ' + escapeHTML(order.customer.note) + "</p>" : ""}
+          <p class="mb-0">Payment: Cash on delivery</p>
         </div>
-        <div class="order-card-actions">
-          <button class="order-reorder-button" type="button" data-order-details="${escapeHTML(order.id)}" aria-expanded="false"><span>View details</span> ${icon("chevronDown", { size: 15 })}</button>
-          <button class="order-reorder-button" type="button" data-reorder="${escapeHTML(order.id)}"><span>Order these again</span> ${icon("arrowUpRight", { size: 15 })}</button>
+        <div class="d-flex flex-wrap gap-3 mt-2">
+          <button class="btn btn-link btn-sm p-0 text-decoration-none fw-medium d-inline-flex align-items-center gap-1" type="button" data-order-details="${escapeHTML(order.id)}" aria-expanded="false"><span>View details</span> ${icon("chevronDown", { size: 15 })}</button>
+          <button class="btn btn-link btn-sm p-0 text-decoration-none fw-medium d-inline-flex align-items-center gap-1" type="button" data-reorder="${escapeHTML(order.id)}"><span>Order these again</span> ${icon("arrowUpRight", { size: 15 })}</button>
         </div>
       </article>`;
   }).join("");
@@ -125,4 +125,3 @@ function bindOrdersAndProfileEvents() {
     showToast("Profile updated");
   });
 }
-
