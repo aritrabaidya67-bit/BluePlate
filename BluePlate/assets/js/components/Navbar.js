@@ -12,16 +12,16 @@ function Navbar() {
             <li class="nav-item"><a class="nav-link px-lg-3 rounded-2 small fw-medium" href="#restaurants">Kitchens</a></li>
             <li class="nav-item"><a class="nav-link px-lg-3 rounded-2 small fw-medium" href="#menu">Menu</a></li>
             <li class="nav-item"><a class="nav-link px-lg-3 rounded-2 small fw-medium" href="#offers">Offers</a></li>
-            <li class="nav-item"><button class="btn btn-link nav-link px-lg-3 rounded-2 small fw-medium text-decoration-none border-0 text-start" type="button" data-open-orders>Orders</button></li>
+            <li class="nav-item"><button class="nav-link border-0 bg-transparent px-lg-3 rounded-2 small fw-medium text-start" type="button" data-open-orders>Orders</button></li>
           </ul>
           <div class="nav-actions d-flex align-items-center gap-2 ms-lg-3 my-2 my-lg-0">
-            <button class="btn btn-outline-secondary btn-sm bp-surface bp-hairline d-inline-flex align-items-center justify-content-center" style="width: 36px; height: 36px;" type="button" aria-label="Focus search" data-scroll-search>${icon("search", { size: 16 })}</button>
-            <button class="btn btn-outline-secondary btn-sm bp-surface bp-hairline favorite-nav-button position-relative d-inline-flex align-items-center justify-content-center" style="width: 36px; height: 36px;" type="button" data-category-filter="saved" aria-label="Show your favourites">
+            <button class="btn bp-btn-subtle btn-sm d-inline-flex align-items-center justify-content-center" style="width: 36px; height: 36px;" type="button" aria-label="Focus search" data-scroll-search>${icon("search", { size: 16 })}</button>
+            <button class="btn bp-btn-subtle btn-sm favorite-nav-button position-relative d-inline-flex align-items-center justify-content-center" style="width: 36px; height: 36px;" type="button" data-category-filter="saved" aria-label="Show your favourites">
               ${icon("heart", { size: 16 })}
               <b id="favorite-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-dark">0</b>
             </button>
             <div class="dropdown">
-              <button class="btn btn-outline-secondary btn-sm bp-surface bp-hairline profile-nav-button dropdown-toggle d-inline-flex align-items-center gap-2 text-dark fw-medium px-2" style="height: 36px;" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+              <button class="btn bp-btn-subtle btn-sm profile-nav-button dropdown-toggle d-inline-flex align-items-center gap-2 fw-medium px-2" style="height: 36px;" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
                 ${icon("user", { size: 16 })}
                 <span class="profile-nav-label text-truncate" id="profile-nav-label">Profile</span>
               </button>

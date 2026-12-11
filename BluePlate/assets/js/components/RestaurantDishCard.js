@@ -8,7 +8,7 @@ function RestaurantDishCard(dish, favorite, cartQuantity) {
       <div class="restaurant-menu-item-image position-relative overflow-hidden bp-raised">
         <img class="img-fluid bp-cover" src="${escapeHTML(dish.image)}" alt="${escapeHTML(dish.name)}">
         <span class="food-diet ${dish.vegetarian ? "veg" : "nonveg"}" aria-label="${dish.vegetarian ? "Vegetarian" : "Non-vegetarian"}"></span>
-        <button class="btn btn-sm bp-surface border bp-hairline restaurant-menu-favorite position-absolute top-0 end-0 m-2 p-0 d-grid ${isFav ? "is-favorite" : ""}" style="width: 32px; height: 32px; place-items: center;" type="button" data-favorite="${escapeHTML(dish.id)}" aria-label="${isFav ? "Remove from" : "Add to"} favourites" aria-pressed="${isFav}">
+        <button class="btn btn-sm bp-btn-subtle bp-muted restaurant-menu-favorite position-absolute top-0 end-0 m-2 p-0 d-grid ${isFav ? "is-favorite" : ""}" style="width: 32px; height: 32px; place-items: center;" type="button" data-favorite="${escapeHTML(dish.id)}" aria-label="${isFav ? "Remove from" : "Add to"} favourites" aria-pressed="${isFav}">
           ${icon("heart", { size: 16, filled: isFav })}
         </button>
       </div>

@@ -22,7 +22,7 @@ function renderOrders() {
     }).join("");
 
     return `
-      <article class="py-3 border-bottom bp-hairline">
+      <article class="bp-order-card py-3 border-bottom bp-hairline">
         <div class="d-flex justify-content-between align-items-center gap-3">
           <div>
             <small class="small bp-muted fw-medium tabular-nums">Order ${escapeHTML(order.id)}</small>

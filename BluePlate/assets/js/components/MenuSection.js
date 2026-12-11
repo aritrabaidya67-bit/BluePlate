@@ -4,7 +4,7 @@ function MenuSection() {
   const categoryButtons = categories.map(function (category) {
     const activeClass = category.id === "all" ? "active" : "";
     return `
-      <button class="btn btn-sm bp-surface border bp-hairline rounded-2 category-pill d-inline-flex align-items-center gap-2 px-3 py-2 fw-medium ${activeClass}" type="button" data-category-filter="${category.id}">
+      <button class="btn btn-sm bp-btn-subtle bp-secondary category-pill d-inline-flex align-items-center gap-2 px-3 py-2 fw-medium ${activeClass}" type="button" data-category-filter="${category.id}">
         ${icon(category.icon, { size: 16 })}
         <span>${escapeHTML(category.label)}</span>
       </button>`;
@@ -26,7 +26,7 @@ function MenuSection() {
       </div>
 
       <div class="btn-toolbar" role="toolbar" aria-label="Dish categories">
-        <div class="btn-group flex-wrap gap-2" role="group" aria-label="Category filter buttons">
+        <div class="btn-group category-list flex-wrap gap-2" role="group" aria-label="Category filter buttons">
           ${categoryButtons}
         </div>
       </div>
@@ -99,7 +99,7 @@ function MenuSection() {
         </div>
 
         <div class="text-center pt-4 mt-2">
-          <button class="btn bp-surface border bp-hairline fw-medium d-inline-flex align-items-center gap-2 px-3 py-2" type="button" data-reset-filters>
+          <button class="btn bp-btn-subtle fw-medium d-inline-flex align-items-center gap-2 px-3 py-2" type="button" data-reset-filters>
             Show all dishes ${icon("arrowRight", { size: 16 })}
           </button>
         </div>

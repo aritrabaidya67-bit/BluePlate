@@ -18,7 +18,7 @@ function RestaurantsSection() {
             <h2 class="bp-display h2 fw-medium mb-0">Six neighbourhood kitchens</h2>
             <p class="small bp-secondary mt-2 mb-0">Open any kitchen to search its menu, compare prices, and copy its offer</p>
           </div>
-          <a class="btn bp-page-bg border bp-hairline fw-medium d-none d-md-inline-flex align-items-center gap-2 text-nowrap" href="#menu">Browse full menu ${icon("arrowRight", { size: 16 })}</a>
+          <a class="btn bp-btn-subtle fw-medium d-none d-md-inline-flex align-items-center gap-2 text-nowrap" href="#menu">Browse full menu ${icon("arrowRight", { size: 16 })}</a>
         </div>
 
         <div class="row g-4" id="restaurant-grid">

@@ -39,7 +39,7 @@ function AuthScreen(mode) {
       <button class="btn btn-primary w-100 d-flex align-items-center justify-content-between fw-medium py-2 px-3 mt-1" type="submit">Sign in ${icon("arrowRight", { size: 16 })}</button>
     </form>
     <div class="auth-divider d-flex align-items-center gap-3 my-3 small bp-muted fw-medium"><span>New to BluePlate</span></div>
-    <button class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-between fw-medium py-2 px-3" type="button" data-auth-mode="register">Create an account ${icon("arrowRight", { size: 16 })}</button>
+    <button class="btn bp-btn-subtle w-100 d-flex align-items-center justify-content-between fw-medium py-2 px-3" type="button" data-auth-mode="register">Create an account ${icon("arrowRight", { size: 16 })}</button>
   `;
 
   return `

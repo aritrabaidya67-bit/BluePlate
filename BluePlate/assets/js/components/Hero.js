@@ -10,7 +10,7 @@ function Hero() {
             <h1 class="bp-hero-title fw-medium mb-3 reveal-up delay-1" style="max-width: 560px;">Fresh plates from kitchens near you</h1>
             <p class="fs-5 bp-secondary mb-4 reveal-up delay-2" style="max-width: 34rem;">Browse six local kitchens, filter by price or diet, and order with cash on delivery</p>
             <div class="position-relative hero-search-wrap reveal-up delay-3" style="max-width: 520px; z-index: 8;">
-              <form class="d-flex flex-wrap flex-sm-nowrap align-items-center gap-2 bp-surface border bp-hairline rounded-3 shadow-sm p-1 ps-3" id="hero-search-form" role="search">
+              <form class="hero-search d-flex flex-wrap flex-sm-nowrap align-items-center gap-2 bp-surface border bp-hairline rounded-3 shadow-sm p-1 ps-3" id="hero-search-form" role="search">
                 <span class="bp-muted d-inline-flex align-items-center">${icon("search", { size: 18 })}</span>
                 <input class="form-control border-0 shadow-none bg-transparent px-1" id="hero-search" type="search" placeholder="Search dishes or kitchens" aria-label="Search food or kitchens" autocomplete="off" aria-controls="search-suggestions" aria-expanded="false">
                 <button class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2 fw-medium text-nowrap px-3" type="submit" aria-label="Search">Find food ${icon("arrowRight", { size: 16 })}</button>
@@ -19,10 +19,10 @@ function Hero() {
             </div>
             <div class="d-flex align-items-center flex-wrap gap-2 mt-3 small bp-muted reveal-up delay-3">
               <span>Popular</span>
-              <button class="btn btn-sm bp-surface border bp-hairline bp-secondary" type="button" data-search-term="pizza">Pizza</button>
-              <button class="btn btn-sm bp-surface border bp-hairline bp-secondary" type="button" data-search-term="biryani">Biryani</button>
-              <button class="btn btn-sm bp-surface border bp-hairline bp-secondary" type="button" data-search-term="burger">Burgers</button>
-              <button class="btn btn-sm bp-surface border bp-hairline bp-secondary" type="button" data-search-term="dessert">Desserts</button>
+              <button class="btn btn-sm bp-btn-subtle bp-secondary" type="button" data-search-term="pizza">Pizza</button>
+              <button class="btn btn-sm bp-btn-subtle bp-secondary" type="button" data-search-term="biryani">Biryani</button>
+              <button class="btn btn-sm bp-btn-subtle bp-secondary" type="button" data-search-term="burger">Burgers</button>
+              <button class="btn btn-sm bp-btn-subtle bp-secondary" type="button" data-search-term="dessert">Desserts</button>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-3 mt-4 pt-3 border-top bp-hairline small bp-secondary tabular-nums reveal-up delay-3">
               <span class="d-inline-flex align-items-center gap-2">${icon("store", { size: 16 })} 6 kitchens</span>
@@ -49,7 +49,7 @@ function Hero() {
                     </div>
                   </div>
                   <div class="d-flex align-items-center gap-2">
-                    <button class="btn btn-sm btn-outline-secondary quick-view-button" type="button" data-quick-view="${escapeHTML(featuredDish.id)}">Details</button>
+                    <button class="btn btn-sm bp-btn-subtle bp-secondary quick-view-button" type="button" data-quick-view="${escapeHTML(featuredDish.id)}">Details</button>
                     <button class="btn btn-sm btn-outline-primary add-button d-inline-flex align-items-center gap-1 fw-medium text-nowrap" type="button" data-add="${escapeHTML(featuredDish.id)}" data-dish-name="${escapeHTML(featuredDish.name)}" aria-label="Add ${escapeHTML(featuredDish.name)} to cart">${icon("plus", { size: 14 })} <span data-add-label>Add</span></button>
                   </div>
                 </div>

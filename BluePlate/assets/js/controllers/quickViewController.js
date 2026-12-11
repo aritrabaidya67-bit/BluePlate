@@ -24,10 +24,10 @@ function openQuickView(id) {
         <div class="w-100 d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4 mb-3">
           <strong class="fs-4 fw-semibold tabular-nums">${formatCurrency(dish.price)}</strong>
           <div class="d-flex align-items-center gap-2">
-            <div class="btn-group btn-group-sm align-items-center gap-2" role="group" aria-label="Select quantity">
-              <button class="btn btn-outline-secondary bp-surface border bp-hairline rounded-1 p-0 d-grid" style="width: 28px; height: 28px; place-items: center;" type="button" data-quick-quantity="-1" aria-label="Decrease quantity">${icon("minus", { size: 14 })}</button>
+            <div class="btn-group btn-group-sm quantity-control align-items-center gap-2" role="group" aria-label="Select quantity">
+              <button class="btn bp-btn-subtle p-0 d-grid" style="width: 28px; height: 28px; place-items: center;" type="button" data-quick-quantity="-1" aria-label="Decrease quantity">${icon("minus", { size: 14 })}</button>
               <span class="px-1 small fw-medium tabular-nums" id="quick-view-quantity">1</span>
-              <button class="btn btn-outline-secondary bp-surface border bp-hairline rounded-1 p-0 d-grid" style="width: 28px; height: 28px; place-items: center;" type="button" data-quick-quantity="1" aria-label="Increase quantity">${icon("plus", { size: 14 })}</button>
+              <button class="btn bp-btn-subtle p-0 d-grid" style="width: 28px; height: 28px; place-items: center;" type="button" data-quick-quantity="1" aria-label="Increase quantity">${icon("plus", { size: 14 })}</button>
             </div>
             <button type="button" class="btn btn-sm btn-outline-primary add-button d-inline-flex align-items-center gap-1 fw-medium text-nowrap" data-quick-view-add="${escapeHTML(dish.id)}">${icon("plus", { size: 14 })} <span>Add</span></button>
           </div>

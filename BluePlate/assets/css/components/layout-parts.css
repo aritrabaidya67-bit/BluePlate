@@ -28,6 +28,15 @@
   border-bottom-color: var(--hairline-strong);
 }
 
+.navbar-nav .nav-link {
+  color: var(--text-secondary);
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-raised);
+}
+
 .navbar-nav .nav-link.active {
   color: var(--accent) !important;
 }
@@ -45,10 +54,24 @@
   max-width: 112px;
 }
 
+.hero-search:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(30, 79, 214, 0.14) !important;
+}
+
+.category-list .btn,
+.quantity-control .btn {
+  border-radius: 8px !important;
+  margin-left: 0 !important;
+}
+
 .category-pill.active {
-  background-color: var(--text-primary);
-  border-color: var(--text-primary);
-  color: var(--bg-surface);
+  --bs-btn-color: var(--bg-surface);
+  --bs-btn-bg: var(--text-primary);
+  --bs-btn-border-color: var(--text-primary);
+  --bs-btn-hover-color: var(--bg-surface);
+  --bs-btn-hover-bg: var(--text-primary);
+  --bs-btn-hover-border-color: var(--text-primary);
 }
 
 .veg-switch .form-check-input:checked {
@@ -89,9 +112,9 @@
 
 .add-button.added,
 .add-button.has-cart-quantity {
-  background-color: var(--accent) !important;
-  border-color: var(--accent) !important;
-  color: #ffffff !important;
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
 }
 
 .bp-rating {
@@ -104,4 +127,18 @@
   flex: 1;
   background-color: var(--hairline);
   content: "";
+}
+
+.bp-suggestion-btn:hover,
+.bp-suggestion-btn:focus-visible {
+  background-color: var(--bg-raised);
+}
+
+.bp-dark-link:hover {
+  color: #ffffff !important;
+}
+
+.bp-cart-line:last-child,
+.bp-order-card:last-child {
+  border-bottom: 0 !important;
 }

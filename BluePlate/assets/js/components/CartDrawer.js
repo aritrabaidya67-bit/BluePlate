@@ -15,16 +15,16 @@ function CartDrawer() {
   if (state.cart.length > 0) {
     itemsHtml = state.cart.map(function (item) {
       return `
-        <div class="d-flex gap-3 position-relative py-3 border-bottom bp-hairline" data-cart-line="${escapeHTML(item.id)}">
+        <div class="bp-cart-line d-flex gap-3 position-relative py-3 border-bottom bp-hairline" data-cart-line="${escapeHTML(item.id)}">
           <img class="img-fluid rounded-2 bp-raised cart-line-img flex-shrink-0" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">
           <div class="flex-grow-1 pe-4" style="min-width: 0;">
             <strong class="d-block fw-medium mb-1">${escapeHTML(item.name)}</strong>
             <small class="d-block small bp-muted">${escapeHTML(item.restaurant)}</small>
             <b class="d-block small fw-semibold mt-1 tabular-nums">${formatCurrency(item.price)}</b>
-            <div class="btn-group btn-group-sm align-items-center gap-2 mt-2" role="group" aria-label="Change quantity">
-              <button class="btn btn-outline-secondary bp-surface border bp-hairline rounded-1 p-0 d-grid" style="width: 28px; height: 28px; place-items: center;" type="button" data-quantity="-1" data-id="${escapeHTML(item.id)}" aria-label="Decrease quantity">${icon("minus", { size: 14 })}</button>
+            <div class="btn-group btn-group-sm quantity-control align-items-center gap-2 mt-2" role="group" aria-label="Change quantity">
+              <button class="btn bp-btn-subtle p-0 d-grid" style="width: 28px; height: 28px; place-items: center;" type="button" data-quantity="-1" data-id="${escapeHTML(item.id)}" aria-label="Decrease quantity">${icon("minus", { size: 14 })}</button>
               <span class="px-1 small fw-medium tabular-nums">${item.quantity}</span>
-              <button class="btn btn-outline-secondary bp-surface border bp-hairline rounded-1 p-0 d-grid" style="width: 28px; height: 28px; place-items: center;" type="button" data-quantity="1" data-id="${escapeHTML(item.id)}" aria-label="Increase quantity">${icon("plus", { size: 14 })}</button>
+              <button class="btn bp-btn-subtle p-0 d-grid" style="width: 28px; height: 28px; place-items: center;" type="button" data-quantity="1" data-id="${escapeHTML(item.id)}" aria-label="Increase quantity">${icon("plus", { size: 14 })}</button>
             </div>
           </div>
           <button class="btn btn-sm btn-link text-danger position-absolute top-0 end-0 mt-2 p-1" type="button" data-remove="${escapeHTML(item.id)}" aria-label="Remove item">${icon("x", { size: 16 })}</button>
@@ -68,7 +68,7 @@ function CartDrawer() {
       <div class="border-top bp-border-dashed pt-3 mt-2">
         <div class="d-flex gap-2 mb-2">
           <input class="form-control form-control-sm bp-page-bg text-uppercase" id="coupon-code" type="text" value="${escapeHTML(state.coupon)}" placeholder="Promo code" aria-label="Promo code">
-          <button class="btn btn-sm btn-outline-secondary bp-raised text-dark fw-medium px-3" type="button" id="apply-coupon">Apply</button>
+          <button class="btn btn-sm bp-btn-subtle fw-medium px-3" type="button" id="apply-coupon">Apply</button>
         </div>
         ${couponBlock}
         <div class="d-flex justify-content-between align-items-center my-2 small bp-secondary tabular-nums"><span>Subtotal</span><b class="text-dark fw-medium">${formatCurrency(totals.subtotal)}</b></div>

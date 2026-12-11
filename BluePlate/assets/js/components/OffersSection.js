@@ -10,20 +10,20 @@ function OffersSection() {
               <p class="bp-on-dark-secondary mb-4" style="max-width: 440px;">Copy a promo code below and apply it in the cart before checkout</p>
 
               <div class="d-grid gap-3" style="max-width: 460px;">
-                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 p-3 rounded-3 bp-dark-card border bp-hairline-dark bp-border-dashed">
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 p-3 rounded-3 bp-dark-card border bp-border-dashed-dark">
                   <div>
                     <span class="d-inline-block small fw-semibold text-white tabular-nums">WELCOME10</span>
                     <small class="d-block small bp-on-dark-muted tabular-nums">10% off orders above ₹199 · max saving ₹100</small>
                   </div>
-                  <button class="btn btn-sm btn-dark border bp-hairline-dark d-inline-flex align-items-center gap-2 text-nowrap" type="button" data-copy-coupon data-coupon-code="WELCOME10">${icon("copy", { size: 16 })} Copy code</button>
+                  <button class="btn btn-sm bp-btn-dark d-inline-flex align-items-center gap-2 text-nowrap fw-medium" type="button" data-copy-coupon data-coupon-code="WELCOME10">${icon("copy", { size: 16 })} Copy code</button>
                 </div>
 
-                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 p-3 rounded-3 bp-dark-card border bp-hairline-dark bp-border-dashed">
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 p-3 rounded-3 bp-dark-card border bp-border-dashed-dark">
                   <div>
                     <span class="d-inline-block small fw-semibold text-white tabular-nums">BLUEPLATE15</span>
                     <small class="d-block small bp-on-dark-muted tabular-nums">15% off orders above ₹499 · max saving ₹150</small>
                   </div>
-                  <button class="btn btn-sm btn-dark border bp-hairline-dark d-inline-flex align-items-center gap-2 text-nowrap" type="button" data-copy-coupon data-coupon-code="BLUEPLATE15">${icon("copy", { size: 16 })} Copy code</button>
+                  <button class="btn btn-sm bp-btn-dark d-inline-flex align-items-center gap-2 text-nowrap fw-medium" type="button" data-copy-coupon data-coupon-code="BLUEPLATE15">${icon("copy", { size: 16 })} Copy code</button>
                 </div>
               </div>
 
