@@ -52,6 +52,7 @@ function openProfile() {
   const profile = getState().profile;
   const account = getCurrentAccount();
   $("#profile-error").hide();
+  clearFieldValidation(document.getElementById("profile-form"));
   $("#profile-name").val(profile.name || "");
   $("#profile-phone").val(profile.phone || "");
   $("#profile-address").val(profile.address || "");
@@ -110,10 +111,12 @@ function bindOrdersAndProfileEvents() {
     };
 
     if (!validatePhone(profileData.phone)) {
+      $("#profile-phone").addClass("is-invalid");
       $("#profile-error").text("Please enter a valid 8–16 digit phone number.").stop(true, true).slideDown(150);
       return;
     }
     if (!validatePincode(profileData.pincode)) {
+      $("#profile-pincode").addClass("is-invalid");
       $("#profile-error").text("Please enter a valid 6-digit PIN code.").stop(true, true).slideDown(150);
       return;
     }

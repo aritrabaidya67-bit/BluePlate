@@ -66,16 +66,26 @@ $(document).ready(function () {
       $("#back-to-top-btn").stop(true, true).fadeOut(200);
     }
 
-    const sectionIds = ["home", "restaurants", "menu", "offers"];
+    const sectionIds = ["home", "menu", "offers", "restaurants"];
     let activeId = "home";
+    let bestTop = -Infinity;
     for (let i = 0; i < sectionIds.length; i++) {
       const $section = $("#" + sectionIds[i]);
-      if ($section.length && scrollTop + 160 >= $section.offset().top) {
-        activeId = sectionIds[i];
+      if ($section.length) {
+        const sectionTop = $section.offset().top;
+        if (scrollTop + 160 >= sectionTop && sectionTop >= bestTop) {
+          bestTop = sectionTop;
+          activeId = sectionIds[i];
+        }
       }
     }
     $(".navbar-nav .nav-link").removeClass("active");
     $('.navbar-nav a[href="#' + activeId + '"]').addClass("active");
+  });
+
+  $(document).on("input", ".form-control.is-invalid", function () {
+    this.classList.remove("is-invalid");
+    this.removeAttribute("data-error");
   });
 
   window.addEventListener("error", function (event) {

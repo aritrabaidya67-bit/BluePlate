@@ -13,7 +13,7 @@ function AuthScreen(mode) {
       </div>
       <div>
         <label class="form-label d-flex justify-content-between small fw-medium mb-1" for="register-phone">Phone number <span class="bp-muted fw-normal">Optional</span></label>
-        <input class="form-control bp-page-bg py-2" id="register-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="Your phone number">
+        <input class="form-control bp-page-bg py-2" id="register-phone" name="phone" type="tel" maxlength="16" autocomplete="tel" placeholder="Your phone number">
       </div>
       <div>
         <label class="form-label small fw-medium mb-1" for="register-password">Create password</label>

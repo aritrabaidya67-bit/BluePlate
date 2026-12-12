@@ -150,14 +150,18 @@ function bindCartEvents() {
 
   $(document).on("click", "[data-copy-coupon]", function () {
     const code = String($(this).attr("data-coupon-code") || "WELCOME10");
-    const tempInput = document.createElement("input");
-    tempInput.value = code;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    try {
-      document.execCommand("copy");
-    } catch (error) {}
-    tempInput.remove();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).catch(function () {});
+    } else {
+      const tempInput = document.createElement("input");
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+      } catch (error) {}
+      tempInput.remove();
+    }
     if ($("#coupon-code").length) $("#coupon-code").val(code);
     showToast(code + " copied — apply in your cart");
   });

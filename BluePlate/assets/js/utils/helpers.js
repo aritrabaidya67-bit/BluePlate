@@ -27,13 +27,17 @@ function createId(prefix) {
 }
 
 function validateEmail(email) {
-  const re = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
+  const re = /^[a-zA-Z0-9_.+-]+@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/;
   return re.test(String(email || "").trim().toLowerCase());
 }
 
 function validatePhone(phone) {
-  const re = /^[0-9+\-\s()]{8,16}$/;
-  return re.test(String(phone || "").trim());
+  const cleaned = String(phone || "").trim();
+  if (!/^[0-9+\-\s()]{8,16}$/.test(cleaned)) {
+    return false;
+  }
+  const digitCount = cleaned.replace(/\D/g, "").length;
+  return digitCount >= 8 && digitCount <= 15;
 }
 
 function validatePincode(pincode) {

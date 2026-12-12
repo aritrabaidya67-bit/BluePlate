@@ -44,6 +44,9 @@ function addToCart(dish, quantity) {
 
   const existing = findCartItem(dish.id);
   if (existing) {
+    if (existing.quantity >= 20) {
+      throw new Error("Maximum quantity (20) reached for " + dish.name + ".");
+    }
     existing.quantity = Math.min(20, existing.quantity + amount);
   } else {
     appState.cart.push({
@@ -58,9 +61,13 @@ function addToCart(dish, quantity) {
 }
 
 function changeQuantity(id, amount) {
+  const delta = Number(amount);
   for (let i = 0; i < appState.cart.length; i++) {
     if (appState.cart[i].id === id) {
-      const nextQuantity = appState.cart[i].quantity + Number(amount);
+      if (delta > 0 && appState.cart[i].quantity >= 20) {
+        throw new Error("Maximum quantity (20) reached for " + appState.cart[i].name + ".");
+      }
+      const nextQuantity = appState.cart[i].quantity + delta;
       if (nextQuantity <= 0) {
         appState.cart.splice(i, 1);
       } else {
@@ -187,6 +194,8 @@ function reorderItems(orderId) {
     if (appState.orders[i].id === orderId) {
       const items = appState.orders[i].items;
       for (let j = 0; j < items.length; j++) {
+        const existing = findCartItem(items[j].id);
+        if (existing && existing.quantity >= 20) continue;
         addToCart(items[j], items[j].quantity);
       }
       return;

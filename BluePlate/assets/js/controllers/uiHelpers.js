@@ -43,8 +43,32 @@ function validateRequiredFields(fieldIds) {
   return firstError;
 }
 
+function clearFieldValidation(container) {
+  const root = container || document;
+  const invalidFields = root.querySelectorAll(".is-invalid");
+  for (let i = 0; i < invalidFields.length; i++) {
+    invalidFields[i].classList.remove("is-invalid");
+    invalidFields[i].removeAttribute("data-error");
+  }
+}
+
+function resetCheckoutModalState() {
+  const $form = $("#checkout-form");
+  if ($form.length) {
+    $form[0].reset();
+    clearFieldValidation($form[0]);
+    $form.show();
+  }
+  $("#checkout-error").hide().text("");
+  $("#order-success").hide();
+}
+
 function closeAllOverlays() {
-  $(".bp-modal-backdrop").stop(true, true).fadeOut(160);
+  $(".bp-modal-backdrop").stop(true, true).fadeOut(160, function () {
+    if (this.id === "checkoutModal") {
+      resetCheckoutModalState();
+    }
+  });
   $("#cartDrawerBackdrop").stop(true, true).fadeOut(160);
   $("body").css("overflow", "");
 }
@@ -59,10 +83,8 @@ function openModal(modalId) {
 function closeModal(modalId) {
   $("#" + modalId).stop(true, true).fadeOut(180, function () {
     $("body").css("overflow", "");
-    if (modalId === "checkoutModal" && $("#checkout-form").length) {
-      $("#checkout-form")[0].reset();
-      $("#checkout-form").show();
-      $("#order-success").hide();
+    if (modalId === "checkoutModal") {
+      resetCheckoutModalState();
     }
   });
 }

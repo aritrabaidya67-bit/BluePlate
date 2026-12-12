@@ -42,6 +42,7 @@ function openCheckout() {
     return;
   }
   $("#toast-area").empty();
+  clearFieldValidation(document.getElementById("checkout-form"));
   $("#checkout-error").hide();
   $("#checkout-form").show();
   $("#order-success").hide();
@@ -71,10 +72,12 @@ function bindCheckoutEvents() {
     };
 
     if (!validatePhone(customer.phone)) {
+      $("#customer-phone").addClass("is-invalid");
       $("#checkout-error").text("Please enter a valid 8–16 digit phone number.").stop(true, true).slideDown(150);
       return;
     }
     if (!validatePincode(customer.pincode)) {
+      $("#customer-pincode").addClass("is-invalid");
       $("#checkout-error").text("Please enter a valid 6-digit PIN code.").stop(true, true).slideDown(150);
       return;
     }
